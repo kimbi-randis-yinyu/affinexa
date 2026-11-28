@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="../css/main.css" />
   <link rel="stylesheet" href="../css/navbar.css" />
   <link rel="stylesheet" href="../css/cards.css" />
+  <link rel="stylesheet" href="../css/openpromoter.css" />
 </head>
 <body>
   <nav id="navbar" class="navbar"></nav>
@@ -35,7 +36,29 @@
     <div id="loading-spinner" class="spinner">Chargement...</div>
   </main>
 
-  <footer class="footer"><p>&copy; 2026 Affinexa. All rights reserved.</p></footer>
+  <footer class="site-footer">
+    <div class="site-footer__inner site-footer__inner--compact">
+      <div class="site-footer__brand">
+        <a class="site-footer__logo" href="../index.html" aria-label="Affinexa home"><img src="../assets/logo.jpeg" alt="Affinexa" /></a>
+        <p>Quality products and affiliate offers for your business.</p>
+      </div>
+      <nav class="site-footer__links" aria-label="Platform links">
+        <strong>Explore</strong>
+        <a href="products.html">Products</a>
+        <a href="subscriptions.html">Subscriptions</a>
+      </nav>
+      <nav class="site-footer__links" aria-label="Account links">
+        <strong>Your account</strong>
+        <a href="login.html">Sign in</a>
+        <a href="register.html">Create an account</a>
+      </nav>
+    </div>
+    <div class="site-footer__bottom">
+      <div class="site-footer__bottom-inner">
+        <small>&copy; 2026 Affinexa. All rights reserved.</small>
+      </div>
+    </div>
+  </footer>
 
   <script src="../js/api.js"></script>
   <script src="../js/auth.js"></script>

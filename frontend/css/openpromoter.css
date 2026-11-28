@@ -142,7 +142,7 @@ body { background: var(--op-bg) !important; color: var(--op-ink) !important; pad
 .theme-dark small { color: var(--op-muted); }
 .theme-dark .op-mountain { opacity: .18; filter: grayscale(1) brightness(.7); }
 .theme-dark .op-faq,
-.theme-dark .op-footer { border-color: var(--op-line); }
+.theme-dark .site-footer { border-color: var(--op-line); }
 .navbar .btn--outline { border: 1px solid var(--op-line); color: var(--op-ink); background: var(--op-paper); }
 .navbar .btn--primary { background: var(--op-ink); box-shadow: none; }
 .op-container { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
@@ -352,13 +352,69 @@ body { background: var(--op-bg) !important; color: var(--op-ink) !important; pad
 }
 .op-cta h2 { font-size: clamp(3rem, 6vw, 5.5rem); line-height: .95; letter-spacing: -.07em; }
 .op-cta p { margin: 18px 0 0; color: #dfe3dc; }
-.op-footer { min-height: 260px; display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 40px; padding-top: 60px; padding-bottom: 60px; }
-.op-footer__brand strong { font-size: 1.1rem; }
-.op-footer__brand p { max-width: 260px; margin-top: 12px; }
-.op-footer__copyright { display: block; margin-top: 16px; color: #777c75; font-size: .75rem; }
-.op-footer > div { display: flex; flex-direction: column; gap: 9px; }
-.op-footer > div > strong { margin-bottom: 8px; font-size: .76rem; }
-.op-footer a, .op-footer p { color: #777c75; font-size: .75rem; }
+.site-footer {
+  margin-top: 40px;
+  border-top: 1px solid var(--op-line);
+  background: var(--op-soft);
+  color: var(--op-ink);
+}
+.site-footer__inner,
+.site-footer__bottom-inner {
+  width: min(1120px, calc(100% - 48px));
+  margin-inline: auto;
+}
+.site-footer__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 52px);
+  padding-block: 46px 38px;
+}
+.site-footer__inner--compact { grid-template-columns: minmax(0, 1.65fr) repeat(2, minmax(0, 1fr)); }
+.site-footer__brand { max-width: 310px; }
+.site-footer__logo {
+  display: inline-flex;
+  width: 190px;
+  height: 74px;
+  align-items: center;
+  overflow: hidden;
+}
+.site-footer__logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: invert(1);
+  mix-blend-mode: multiply;
+}
+.theme-dark .site-footer__logo img { filter: none; mix-blend-mode: screen; }
+.site-footer__brand p {
+  max-width: 280px;
+  margin-top: 10px;
+  color: var(--op-muted);
+  font-size: .78rem;
+  line-height: 1.6;
+}
+.site-footer__links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 11px;
+}
+.site-footer__links strong {
+  margin-bottom: 4px;
+  color: var(--op-ink);
+  font-size: .76rem;
+  font-weight: 800;
+}
+.site-footer__links a {
+  color: var(--op-muted);
+  font-size: .78rem;
+  transition: color .18s ease;
+}
+.site-footer__links a:hover { color: var(--op-green); }
+.site-footer__bottom { border-top: 1px solid var(--op-line); }
+.site-footer__bottom-inner { padding-block: 16px; }
+.site-footer__bottom small { color: var(--op-muted); font-size: .72rem; }
 
 /* Shared catalog, account and checkout surfaces */
 body:has(.subscriptions-page),
@@ -1005,8 +1061,7 @@ body:has(.page-container) {
   .op-feature-grid { grid-template-columns: repeat(2, 1fr); }
   .op-pricing { grid-template-columns: 1fr; }
   .op-pricing article { min-height: 350px; }
-  .op-footer { grid-template-columns: 2fr 1fr 1fr; }
-  .op-footer > div:last-child { display: none; }
+  .site-footer__inner { gap: 24px; }
   #subscriptions-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .marketplace-toolbar { align-items: flex-start; }
   .marketplace-search { width: 210px; }
@@ -1042,8 +1097,10 @@ body:has(.page-container) {
   .op-ledger__card { padding: 12px; }
   .op-faq { grid-template-columns: 1fr; gap: 24px; }
   .op-faq h2 { font-size: 2.2rem; }
-  .op-footer { grid-template-columns: 1fr 1fr; }
-  .op-footer__brand { grid-column: 1 / -1; }
+  .site-footer__inner,
+  .site-footer__bottom-inner { width: calc(100% - 32px); }
+  .site-footer__inner { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 18px; padding-block: 36px 30px; }
+  .site-footer__brand { grid-column: 1 / -1; }
   .subscriptions-page { padding: 48px 16px 64px; }
   .subscriptions-heading { margin-bottom: 26px; }
   .subscriptions-heading h1 { font-size: 2.65rem; }
