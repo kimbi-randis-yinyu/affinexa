@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subscriptions — AffiliPro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/navbar.css" />
+  <link rel="stylesheet" href="../css/cards.css" />
+  <link rel="stylesheet" href="../css/openpromoter.css" />
+</head>
+<body>
+  <nav id="navbar" class="navbar"></nav>
+
+  <main class="subscriptions-page">
+    <header class="subscriptions-heading">
+      <span class="marketplace-eyebrow">AffiliPro Marketplace</span>
+      <h1>Premium subscriptions</h1>
+      <p>Discover trusted streaming, music, AI and gaming plans in one place.</p>
+    </header>
+
+    <div class="marketplace-toolbar">
+      <div id="subscription-tabs" class="subscription-tabs" aria-label="Subscription categories">
+        <button class="tab active" data-category="">All</button>
+        <button class="tab" data-category="streaming">Streaming</button>
+        <button class="tab" data-category="ai">AI tools</button>
+        <button class="tab" data-category="music">Music</button>
+        <button class="tab" data-category="gaming">Gaming</button>
+      </div>
+      <label class="marketplace-search">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg>
+        <input id="subscription-search" type="search" placeholder="Search subscriptions" autocomplete="off" />
+      </label>
+    </div>
+
+    <div class="marketplace-meta">
+      <p><strong id="subscription-count">4</strong> subscriptions available</p>
+      <select id="subscription-sort" aria-label="Sort subscriptions">
+        <option value="featured">Featured</option>
+        <option value="low">Price: low to high</option>
+        <option value="high">Price: high to low</option>
+        <option value="name">Name: A to Z</option>
+      </select>
+    </div>
+
+    <div id="subscriptions-grid" class="cards-grid">
+      <!-- Loaded by subscriptions.js -->
+    </div>
+  </main>
+
+  <footer class="footer"><p>&copy; 2024 AffiliPro</p></footer>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/navbar.js"></script>
+  <script src="../js/subscriptions.js"></script>
+</body>
+</html>

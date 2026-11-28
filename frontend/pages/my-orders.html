@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Orders — AffiliPro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/navbar.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+</head>
+<body>
+  <nav id="navbar" class="navbar"></nav>
+
+  <main class="page-container">
+    <h1 class="page-title">My Orders</h1>
+    <table class="data-table" id="orders-table">
+      <thead>
+        <tr><th>Date</th><th>Items</th><th>Total</th><th>Status</th></tr>
+      </thead>
+      <tbody id="orders-tbody"><!-- Loaded by dashboard.js --></tbody>
+    </table>
+  </main>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/navbar.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>

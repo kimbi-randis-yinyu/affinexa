@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — AffiliPro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/navbar.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+</head>
+<body>
+  <nav id="navbar" class="navbar"></nav>
+
+  <main class="dashboard-container">
+    <h1 class="page-title">My Dashboard</h1>
+
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+      <div class="stat-card" id="stat-total-earnings">
+        <span class="stat-label">Total earnings</span>
+        <strong class="stat-value" id="total-earnings-value">0 €</strong>
+      </div>
+      <div class="stat-card" id="stat-pending">
+        <span class="stat-label">Pending</span>
+        <strong class="stat-value" id="pending-value">0 €</strong>
+      </div>
+      <div class="stat-card" id="stat-clicks">
+        <span class="stat-label">Affiliate clicks</span>
+        <strong class="stat-value" id="clicks-value">0</strong>
+      </div>
+      <div class="stat-card" id="stat-conversions">
+        <span class="stat-label">Conversions</span>
+        <strong class="stat-value" id="conversions-value">0</strong>
+      </div>
+    </div>
+
+    <!-- Recent Commissions Table -->
+    <section class="dashboard-section">
+      <h2>Recent commissions</h2>
+      <table class="data-table" id="commissions-table">
+        <thead>
+          <tr><th>Date</th><th>Commande</th><th>Montant</th><th>Statut</th></tr>
+        </thead>
+        <tbody id="commissions-tbody"><!-- Loaded by dashboard.js --></tbody>
+      </table>
+    </section>
+
+    <!-- Affiliate Links Quick Access -->
+    <section class="dashboard-section">
+      <h2>My affiliate links</h2>
+      <a href="affiliate-links.html" class="btn btn--outline">Manage links</a>
+      <div id="dashboard-links-preview"><!-- Loaded by dashboard.js --></div>
+    </section>
+  </main>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/navbar.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>

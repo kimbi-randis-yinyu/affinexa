@@ -1,0 +1,154 @@
+/* =============================================
+   AFFILIPRO — Global Styles & Design System
+   ============================================= */
+
+/* --- CSS Variables (Design Tokens) --- */
+:root {
+  /* Colors */
+  --color-primary: #6C63FF;
+  --color-primary-dark: #4B44CC;
+  --color-secondary: #FF6584;
+  --color-accent: #43E97B;
+  --color-bg: #0F0F1A;
+  --color-bg-card: #1A1A2E;
+  --color-bg-alt: #16213E;
+  --color-text: #E8E8F0;
+  --color-text-muted: #9898B0;
+  --color-border: rgba(255,255,255,0.08);
+  --color-success: #43E97B;
+  --color-warning: #F7C95C;
+  --color-error: #FF6B6B;
+
+  /* Typography */
+  --font-family: 'Inter', sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 2rem;
+  --font-size-4xl: 2.5rem;
+
+  /* Spacing */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+  --spacing-3xl: 5rem;
+
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 20px rgba(0,0,0,0.4);
+  --shadow-glow: 0 0 30px rgba(108,99,255,0.3);
+
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.3s ease;
+  --transition-slow: 0.5s ease;
+}
+
+/* --- Reset & Base --- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-family);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+a { color: var(--color-primary); text-decoration: none; }
+a:hover { opacity: 0.85; }
+img { max-width: 100%; display: block; }
+
+/* --- Typography --- */
+h1 { font-size: var(--font-size-4xl); font-weight: 800; line-height: 1.1; }
+h2 { font-size: var(--font-size-3xl); font-weight: 700; }
+h3 { font-size: var(--font-size-2xl); font-weight: 600; }
+p { color: var(--color-text-muted); }
+
+/* --- Buttons --- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 0.75rem 1.75rem; border-radius: var(--radius-full);
+  font-size: var(--font-size-base); font-weight: 600;
+  cursor: pointer; border: none; transition: all var(--transition-normal);
+  text-decoration: none; gap: 0.5rem;
+}
+.btn--primary {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  color: white;
+  box-shadow: 0 4px 15px rgba(108,99,255,0.4);
+}
+.btn--primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(108,99,255,0.5); }
+.btn--outline {
+  background: transparent; color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+}
+.btn--outline:hover { background: var(--color-primary); color: white; }
+.btn--full { width: 100%; }
+.btn--sm { padding: 0.4rem 1rem; font-size: var(--font-size-sm); }
+
+/* --- Layout --- */
+.page-container { max-width: 1200px; margin: 0 auto; padding: var(--spacing-xl) var(--spacing-md); }
+.section { padding: var(--spacing-3xl) var(--spacing-md); max-width: 1200px; margin: 0 auto; }
+.section--dark { background: var(--color-bg-alt); border-radius: var(--radius-lg); margin: var(--spacing-xl) auto; }
+.section__title { text-align: center; margin-bottom: var(--spacing-2xl); }
+
+/* --- Page Title --- */
+.page-title { font-size: var(--font-size-3xl); font-weight: 800; margin-bottom: var(--spacing-md); color: var(--color-text); }
+.page-subtitle { color: var(--color-text-muted); margin-bottom: var(--spacing-xl); }
+
+/* --- Form Elements --- */
+.form-group { display: flex; flex-direction: column; gap: var(--spacing-xs); margin-bottom: var(--spacing-md); }
+.form-group label { font-size: var(--font-size-sm); font-weight: 500; color: var(--color-text); }
+input, select, textarea {
+  background: var(--color-bg-card); border: 1px solid var(--color-border);
+  color: var(--color-text); padding: 0.75rem 1rem; border-radius: var(--radius-md);
+  font-size: var(--font-size-base); font-family: var(--font-family);
+  transition: border-color var(--transition-fast);
+}
+input:focus, select:focus { outline: none; border-color: var(--color-primary); }
+.form-error { color: var(--color-error); font-size: var(--font-size-sm); padding: var(--spacing-sm); }
+
+/* --- Data Table --- */
+.data-table { width: 100%; border-collapse: collapse; margin-top: var(--spacing-lg); }
+.data-table th, .data-table td { padding: var(--spacing-md); text-align: left; border-bottom: 1px solid var(--color-border); }
+.data-table th { font-size: var(--font-size-sm); font-weight: 600; color: var(--color-text-muted); text-transform: uppercase; }
+.data-table tbody tr:hover { background: var(--color-bg-card); }
+
+/* --- Status Badges --- */
+.badge { display: inline-block; padding: 0.25rem 0.75rem; border-radius: var(--radius-full); font-size: var(--font-size-xs); font-weight: 600; text-transform: uppercase; }
+.badge--pending { background: rgba(247,201,92,0.15); color: var(--color-warning); }
+.badge--paid { background: rgba(67,233,123,0.15); color: var(--color-success); }
+.badge--cancelled { background: rgba(255,107,107,0.15); color: var(--color-error); }
+
+/* --- Modal --- */
+.modal {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center; z-index: 1000;
+}
+.modal__content { background: var(--color-bg-card); border-radius: var(--radius-lg); padding: var(--spacing-xl); width: 100%; max-width: 500px; }
+
+/* --- Spinner --- */
+.spinner { text-align: center; color: var(--color-text-muted); padding: var(--spacing-xl); }
+
+/* --- Footer --- */
+.footer { text-align: center; padding: var(--spacing-xl) var(--spacing-md); border-top: 1px solid var(--color-border); color: var(--color-text-muted); font-size: var(--font-size-sm); }
+
+/* --- Tabs --- */
+.tabs { display: flex; gap: var(--spacing-sm); margin-bottom: var(--spacing-xl); flex-wrap: wrap; }
+.tab { padding: 0.5rem 1.25rem; border-radius: var(--radius-full); background: var(--color-bg-card); color: var(--color-text-muted); font-size: var(--font-size-sm); cursor: pointer; border: 1px solid var(--color-border); transition: all var(--transition-fast); }
+.tab.active, .tab:hover { background: var(--color-primary); color: white; border-color: var(--color-primary); }
+
+/* --- Center helper --- */
+.center { display: block; margin: var(--spacing-xl) auto; width: fit-content; }

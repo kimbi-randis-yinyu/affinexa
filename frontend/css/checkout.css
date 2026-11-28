@@ -1,0 +1,142 @@
+/* =============================================
+   AFFILIPRO — Checkout Page
+   ============================================= */
+
+.checkout-container { max-width: 1000px; margin: 0 auto; padding: var(--spacing-xl) var(--spacing-md); }
+
+.checkout-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: var(--spacing-xl);
+  margin-top: var(--spacing-xl);
+}
+
+@media (max-width: 768px) { .checkout-layout { grid-template-columns: 1fr; } }
+
+.order-summary {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-xl);
+  height: fit-content;
+}
+.order-summary h2 { font-size: var(--font-size-xl); margin-bottom: var(--spacing-lg); }
+.order-total { display: flex; justify-content: space-between; align-items: center; padding-top: var(--spacing-md); border-top: 1px solid var(--color-border); font-weight: 700; font-size: var(--font-size-xl); }
+
+.payment-form {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-xl);
+}
+.payment-form h2 { font-size: var(--font-size-xl); margin-bottom: var(--spacing-lg); }
+
+/* Stripe card element container */
+.stripe-input {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  margin-bottom: var(--spacing-lg);
+  transition: border-color var(--transition-fast);
+}
+.stripe-input.focused { border-color: var(--color-primary); }
+
+.checkout-container {
+  max-width: 760px;
+  min-height: calc(100vh - 70px);
+  display: flex;
+  align-items: center;
+}
+
+.checkout-layout {
+  width: 100%;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 0;
+}
+
+.checkout-layout h2 {
+  color: #f1f1f8;
+  font-size: 0.92rem;
+  margin-bottom: 18px;
+}
+
+.order-summary,
+.payment-form {
+  background: #1b1d3a;
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 10px;
+  padding: 24px;
+  min-height: 280px;
+}
+
+.order-item {
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: 0.68rem;
+}
+
+.order-item__logo {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  background: #282a49;
+  color: #ef5b67;
+  font-weight: 800;
+}
+
+.order-item__logo.ai { color: #32c59e; }
+.order-item__logo.music { color: #32c59e; }
+.order-item strong { color: #f1f1f8; }
+.order-item small { display: block; color: #888da6; }
+
+.order-total {
+  margin-top: 12px;
+  padding-top: 14px;
+  font-size: 0.78rem;
+  border-color: rgba(255,255,255,0.07);
+}
+
+.payment-form label {
+  display: block;
+  color: #aaaec2;
+  font-size: 0.68rem;
+  margin: 12px 0 6px;
+}
+
+.payment-form input,
+.payment-card-row input {
+  height: 38px;
+  border-radius: 7px;
+  background: #242743;
+  border: 1px solid rgba(255,255,255,0.07);
+  font-size: 0.72rem;
+}
+
+.payment-card-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.payment-form .btn {
+  height: 38px;
+  margin-top: 14px;
+  border-radius: 7px;
+  background: #5546dc;
+  box-shadow: none;
+  font-size: 0.72rem;
+}
+
+.secure-note {
+  margin-top: 10px;
+  text-align: center;
+  color: #858aa2;
+  font-size: 0.62rem;
+}

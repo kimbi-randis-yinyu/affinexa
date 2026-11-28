@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up — AffiliPro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/navbar.css" />
+  <link rel="stylesheet" href="../css/auth.css" />
+</head>
+<body>
+  <nav id="navbar" class="navbar"></nav>
+
+  <main class="auth-container">
+    <div class="auth-card">
+      <div class="auth-card__brand">AffiliPro</div>
+      <h1 class="auth-card__title">Create Account</h1>
+      <p class="auth-card__subtitle">Already registered? <a href="login.html">Sign in</a></p>
+
+      <form id="register-form" class="auth-form">
+        <div class="form-group">
+          <label class="sr-only" for="name">Full name</label>
+          <input type="text" id="name" name="name" placeholder="Full name" required />
+        </div>
+        <div class="form-group">
+          <label class="sr-only" for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="Email address" required />
+        </div>
+        <div class="form-group">
+          <label class="sr-only" for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Password (minimum 6 characters)" required minlength="6" />
+        </div>
+        <div id="register-error" class="form-error" hidden></div>
+        <button type="submit" id="register-submit" class="btn btn--primary btn--full">Sign Up</button>
+      </form>
+    </div>
+  </main>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/navbar.js"></script>
+</body>
+</html>

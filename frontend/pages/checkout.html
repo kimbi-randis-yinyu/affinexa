@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment — AffiliPro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/navbar.css" />
+  <link rel="stylesheet" href="../css/checkout.css" />
+</head>
+<body>
+  <nav id="navbar" class="navbar"></nav>
+
+  <main class="checkout-container">
+    <div class="checkout-layout">
+      <!-- Order Summary -->
+      <aside class="order-summary" id="order-summary">
+        <h2>Order Summary</h2>
+        <!-- Items listed here dynamically -->
+        <div class="order-total">
+          <span>Total</span>
+          <strong id="order-total-amount">0,00 €</strong>
+        </div>
+      </aside>
+
+      <!-- Payment Form -->
+      <section class="payment-form">
+        <h2>Secure Payment</h2>
+        <p>Loading your order and preparing secure checkout...</p>
+      </section>
+    </div>
+  </main>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/navbar.js"></script>
+  <script src="../js/checkout.js"></script>
+</body>
+</html>

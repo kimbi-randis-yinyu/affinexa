@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gérer les Abonnements — AffiliPro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/main.css" />
+  <link rel="stylesheet" href="../../css/navbar.css" />
+  <link rel="stylesheet" href="../../css/dashboard.css" />
+</head>
+<body>
+  <nav id="navbar" class="navbar"></nav>
+  <main class="page-container">
+    <h1 class="page-title">Gérer les Abonnements</h1>
+    <nav class="admin-tabs">
+      <a href="admin-dashboard.html" class="tab">Vue générale</a>
+      <a href="manage-products.html" class="tab">Produits</a>
+      <a href="manage-subscriptions.html" class="tab active">Abonnements</a>
+      <a href="manage-users.html" class="tab">Utilisateurs</a>
+      <a href="manage-commissions.html" class="tab">Commissions</a>
+    </nav>
+    <button id="add-subscription-btn" class="btn btn--primary">+ Ajouter un abonnement</button>
+    <div id="subscription-modal" class="modal" hidden></div>
+    <table class="data-table" id="subscriptions-table">
+      <thead><tr><th>Nom</th><th>Fournisseur</th><th>Prix</th><th>Durée</th><th>Catégorie</th><th>Actions</th></tr></thead>
+      <tbody id="subscriptions-tbody"><!-- Loaded by admin.js --></tbody>
+    </table>
+  </main>
+  <script src="../../js/api.js"></script>
+  <script src="../../js/auth.js"></script>
+  <script src="../../js/navbar.js"></script>
+  <script src="../../js/admin.js"></script>
+</body>
+</html>
