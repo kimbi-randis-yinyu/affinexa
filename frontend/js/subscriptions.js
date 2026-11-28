@@ -56,7 +56,6 @@ function renderSubscriptionCard(subscription) {
   const provider = subscription.provider || subscription.name;
   const category = subscription.category || 'other';
   const logoClass = getLogoClass(provider);
-  const logoText = getLogoText(provider);
   const features = subscription.features?.length ? subscription.features : ['HD Quality', '2 Screens', 'Cancel anytime'];
   const categoryLabel = category === 'ai' ? 'AI TOOLS' : category.toUpperCase();
   const isPopular = subscription._id === 'netflix-standard';
@@ -96,28 +95,20 @@ function renderSubscriptionCard(subscription) {
 
 function getProviderIcon(provider) {
   const value = provider.toLowerCase();
-  if (value.includes('netflix')) return '<span class="brand-letter">N</span>';
-  if (value.includes('chatgpt')) return '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v5M12 16v5M3 12h5M16 12h5M5.6 5.6l3.5 3.5M14.9 14.9l3.5 3.5M18.4 5.6l-3.5 3.5M9.1 14.9l-3.5 3.5"/></svg>';
-  if (value.includes('canal')) return '<span class="brand-letter brand-letter--serif">C</span>';
-  if (value.includes('spotify')) return '<svg viewBox="0 0 24 24"><path d="M5 9c5-2 9-1 14 1M6 13c4-1.5 8-1 12 1M7 16.5c3-1 6-.7 9.5.7"/></svg>';
+  if (value.includes('netflix')) return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5.4 0 8.3 23.6c2.4.1 4.9.4 4.9.4L10.1 0H5.4Zm8.5 0v9.2l4.7 13.3V0h-4.7ZM5.4 1.5V24c1.9-.2 2.8-.3 4.7-.4v-8.8L5.4 1.5Z"/></svg>';
+  if (value.includes('chatgpt') || value.includes('openai')) return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4a4.1 4.1 0 0 1 4.1 2.7 4.1 4.1 0 0 1 3.4 6.6 4.1 4.1 0 0 1-2.2 6.1 4.1 4.1 0 0 1-7.4 1.1 4.1 4.1 0 0 1-6-4.5 4.1 4.1 0 0 1 1-7.2A4.1 4.1 0 0 1 12 3.4Z"/><path d="m8.1 6.1 7.8 4.5v5.6M5.2 8.2l7.1 4.1 4.8-2.8M6 16.5l6.3-3.6v-5.6m6.8.9-7.1 4.1v5.6"/></svg>';
+  if (value.includes('canal')) return '<svg viewBox="0 0 48 20" aria-hidden="true"><text x="24" y="15" text-anchor="middle">CANAL+</text></svg>';
+  if (value.includes('spotify')) return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.5c5.1-1.6 10.1-.9 14.1 1.3M6.1 12c4.2-1.2 8-.6 11.6 1.3M7.1 15.4c3.1-.8 6-.4 8.8 1.1"/></svg>';
   return '<span class="brand-letter">A</span>';
 }
 
 function getLogoClass(provider) {
   const value = provider.toLowerCase();
   if (value.includes('netflix')) return 'provider-logo--netflix';
-  if (value.includes('chatgpt')) return 'provider-logo--openai';
+  if (value.includes('chatgpt') || value.includes('openai')) return 'provider-logo--openai';
   if (value.includes('canal')) return 'provider-logo--canal';
   if (value.includes('spotify')) return 'provider-logo--spotify';
   return 'provider-logo--default';
-}
-
-function getLogoText(provider) {
-  if (provider.toLowerCase().includes('netflix')) return 'N';
-  if (provider.toLowerCase().includes('chatgpt')) return '◎';
-  if (provider.toLowerCase().includes('canal')) return 'C';
-  if (provider.toLowerCase().includes('spotify')) return '◉';
-  return provider.slice(0, 1).toUpperCase();
 }
 
 function getAccent(category) {
@@ -141,11 +132,13 @@ async function loadSubscriptionDetail(id) {
 
 function renderSubscriptionDetail(container, subscription) {
   if (!container) return;
+  const provider = subscription.provider || subscription.name;
+  const logoClass = getLogoClass(provider);
   const features = subscription.features?.length ? subscription.features : ['HD Quality', '2 Screens', 'Cancel anytime'];
   container.innerHTML = `
     <div class="subscription-detail">
       <div class="subscription-detail__brand">
-        <div class="provider-logo provider-logo--${getLogoClass(subscription.provider).replace('provider-logo--', '')}">${getLogoText(subscription.provider)}</div>
+        <div class="provider-logo ${logoClass}" aria-hidden="true">${getProviderIcon(provider)}</div>
       </div>
       <div class="subscription-detail__content">
         <span class="card__category">${(subscription.category || 'streaming').toUpperCase()}</span>

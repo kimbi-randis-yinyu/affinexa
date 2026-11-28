@@ -612,6 +612,38 @@ body:has(.page-container) {
   cursor: not-allowed;
   pointer-events: none;
 }
+.pwa-install-prompt {
+  position: fixed;
+  z-index: 1200;
+  right: 20px;
+  bottom: 20px;
+  width: min(390px, calc(100vw - 32px));
+  padding: 16px;
+  border: 1px solid var(--op-line);
+  border-radius: 12px;
+  background: var(--op-paper);
+  color: var(--op-ink);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, .2);
+}
+.pwa-install-prompt strong { display: block; font-size: .9rem; }
+.pwa-install-prompt p { margin: 5px 0 13px; color: var(--op-muted); font-size: .78rem; }
+.pwa-install-prompt__actions { display: flex; justify-content: flex-end; gap: 8px; }
+.pwa-install-prompt__actions button {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--op-line);
+  border-radius: 6px;
+  background: var(--op-paper);
+  color: var(--op-ink);
+  font: inherit;
+  font-size: .75rem;
+  cursor: pointer;
+}
+.pwa-install-prompt__actions .pwa-install-prompt__install {
+  border-color: var(--op-green);
+  background: var(--op-green);
+  color: #fff;
+}
 .marketplace-meta select {
   width: auto;
   height: 38px;
@@ -686,6 +718,10 @@ body:has(.page-container) {
   color: var(--op-ink);
   box-shadow: none;
 }
+.marketplace-card .provider-logo--netflix { background: #15151e; }
+.marketplace-card .provider-logo--openai { background: #27b48c; }
+.marketplace-card .provider-logo--canal { background: #292a33; color: #f4f4f4; }
+.marketplace-card .provider-logo--spotify { background: #1ed760; }
 .provider-logo svg {
   width: 22px;
   height: 22px;
@@ -694,6 +730,29 @@ body:has(.page-container) {
   stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+.provider-logo--netflix svg {
+  width: 17px;
+  height: 21px;
+  fill: #e50914;
+  stroke: none;
+}
+.provider-logo--openai svg {
+  stroke: #fff;
+  stroke-width: 1.4;
+}
+.provider-logo--canal svg {
+  width: 36px;
+  height: 17px;
+  fill: currentColor;
+  stroke: none;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+}
+.provider-logo--spotify svg {
+  stroke: #12292a;
+  stroke-width: 1.8;
 }
 .brand-letter { color: var(--op-ink); font-size: 1.15rem; }
 .brand-letter--serif { font-family: Georgia, serif; }
@@ -813,6 +872,10 @@ body:has(.page-container) {
 }
 .theme-dark .marketplace-card .provider-logo,
 .theme-dark .marketplace-card__features svg { background: #252923; }
+.theme-dark .marketplace-card .provider-logo--netflix { background: #15151e; }
+.theme-dark .marketplace-card .provider-logo--openai { background: #27b48c; }
+.theme-dark .marketplace-card .provider-logo--canal { background: #292a33; }
+.theme-dark .marketplace-card .provider-logo--spotify { background: #1ed760; }
 .theme-dark .subscription-tabs .tab.active,
 .theme-dark .subscription-tabs .tab:hover { color: #171917; }
 

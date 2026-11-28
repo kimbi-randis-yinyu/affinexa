@@ -4,6 +4,7 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  setupPwaInstallPrompt();
   const navbar = document.getElementById('navbar');
   if (!navbar) return;
 
@@ -133,3 +134,71 @@ document.addEventListener('DOMContentLoaded', () => {
     window.location.href = home;
   });
 });
+
+function setupPwaInstallPrompt() {
+  const appPrefix = window.location.pathname.includes('/frontend/') ? '/frontend' : '';
+  if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
+    navigator.serviceWorker.register(`${appPrefix}/service-worker.js`)
+      .catch(error => console.error('AffiliPro service worker registration failed:', error));
+  }
+
+  let deferredPrompt = null;
+  let installBanner = null;
+
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    deferredPrompt = event;
+    if (window.matchMedia('(display-mode: standalone)').matches || installBanner) return;
+
+    installBanner = document.createElement('aside');
+    installBanner.className = 'pwa-install-prompt';
+    installBanner.setAttribute('role', 'status');
+    installBanner.setAttribute('aria-live', 'polite');
+
+    const message = document.createElement('div');
+    message.innerHTML = '<strong>Install AffiliPro</strong><p>Get quick access to AffiliPro from your device.</p>';
+
+    const actions = document.createElement('div');
+    actions.className = 'pwa-install-prompt__actions';
+
+    const installButton = document.createElement('button');
+    installButton.className = 'pwa-install-prompt__install';
+    installButton.type = 'button';
+    installButton.textContent = 'Install';
+    installButton.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      const installEvent = deferredPrompt;
+      installButton.disabled = true;
+      try {
+        await installEvent.prompt();
+        await installEvent.userChoice;
+      } catch (error) {
+        console.error('AffiliPro install prompt failed:', error);
+      } finally {
+        installBanner?.remove();
+        installBanner = null;
+        deferredPrompt = null;
+      }
+    });
+
+    const dismissButton = document.createElement('button');
+    dismissButton.className = 'pwa-install-prompt__dismiss';
+    dismissButton.type = 'button';
+    dismissButton.textContent = 'Not now';
+    dismissButton.addEventListener('click', () => {
+      installBanner?.remove();
+      installBanner = null;
+      deferredPrompt = null;
+    });
+
+    actions.append(installButton, dismissButton);
+    installBanner.append(message, actions);
+    document.body.appendChild(installBanner);
+  });
+
+  window.addEventListener('appinstalled', () => {
+    installBanner?.remove();
+    installBanner = null;
+    deferredPrompt = null;
+  });
+}

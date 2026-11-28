@@ -1,0 +1,31 @@
+{
+  "id": "./",
+  "name": "AffiliPro - Affiliate Marketplace",
+  "short_name": "AffiliPro",
+  "description": "Discover offers, manage referrals, and grow your affiliate business with AffiliPro.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#111310",
+  "theme_color": "#171917",
+  "icons": [
+    {
+      "src": "./assets/affilipro-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/affilipro-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/pwa-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
