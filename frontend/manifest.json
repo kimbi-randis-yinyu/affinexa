@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "AffiliPro - Affiliate Marketplace",
-  "short_name": "AffiliPro",
-  "description": "Discover offers, manage referrals, and grow your affiliate business with AffiliPro.",
+  "name": "Affinexa - Affiliate Marketplace",
+  "short_name": "Affinexa",
+  "description": "Discover offers, manage referrals, and grow your affiliate business with Affinexa.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

@@ -29,12 +29,12 @@ async function apiRequest(endpoint, options = {}) {
       headers,
     });
   } catch {
-    throw new Error(`Cannot reach the AffiliPro API at ${API_BASE_URL}. Deploy the backend and point the frontend to it.`);
+    throw new Error(`Cannot reach the Affinexa API at ${API_BASE_URL}. Deploy the backend and point the frontend to it.`);
   }
 
   const contentType = response.headers.get('content-type') || '';
   if (!contentType.includes('application/json')) {
-    throw new Error('AffiliPro API is not available at this deployment URL.');
+    throw new Error('Affinexa API is not available at this deployment URL.');
   }
   const data = await response.json();
 

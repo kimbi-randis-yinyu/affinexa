@@ -1,14 +1,14 @@
 @echo off
 echo ================================================
-echo   AffiliPro - Ouverture dans VS Code
+echo   Affinexa - Ouverture dans VS Code
 echo ================================================
 
 :: Creer un raccourci sur le Bureau
-set SHORTCUT=%USERPROFILE%\Desktop\AffiliPro.lnk
+set SHORTCUT=%USERPROFILE%\Desktop\Affinexa.lnk
 set TARGET=%~dp0
 set ICON=%USERPROFILE%\AppData\Local\Programs\Microsoft VS Code\Code.exe
 
-powershell -Command "$ws = New-Object -ComObject WScript.Shell; $s = $ws.CreateShortcut('%SHORTCUT%'); $s.TargetPath = '%USERPROFILE%\AppData\Local\Programs\Microsoft VS Code\Code.exe'; $s.Arguments = '\"%TARGET%\"'; $s.IconLocation = '%ICON%'; $s.Description = 'AffiliPro - Projet VS Code'; $s.Save()"
+powershell -Command "$ws = New-Object -ComObject WScript.Shell; $s = $ws.CreateShortcut('%SHORTCUT%'); $s.TargetPath = '%USERPROFILE%\AppData\Local\Programs\Microsoft VS Code\Code.exe'; $s.Arguments = '\"%TARGET%\"'; $s.IconLocation = '%ICON%'; $s.Description = 'Affinexa - Projet VS Code'; $s.Save()"
 
 echo Raccourci cree sur le Bureau !
 

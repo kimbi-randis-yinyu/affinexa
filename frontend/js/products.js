@@ -64,7 +64,7 @@ function renderProducts(products) {
       <div class="card__body">
         <span class="card__category">${product.category || 'Product'}</span>
         <h3 class="card__title">${product.name}</h3>
-        <p class="card__description">${product.description || 'Quality product selected for the AffiliPro marketplace.'}</p>
+        <p class="card__description">${product.description || 'Quality product selected for the Affinexa marketplace.'}</p>
         <div class="card__bottom"><strong>$${Number(product.price || 0).toFixed(2)}</strong><span>${product.commissionRate || 10}% commission</span></div>
       </div>
       <a class="card__action" href="product-detail.html?id=${product._id || product.id || ''}">View product</a>
@@ -79,7 +79,7 @@ function renderProductDetail(container, product) {
       <div class="product-detail__content">
         <span class="card__category">${product.category || 'Product'}</span>
         <h1>${product.name}</h1>
-        <p>${product.description || 'Quality product selected for the AffiliPro marketplace.'}</p>
+        <p>${product.description || 'Quality product selected for the Affinexa marketplace.'}</p>
         <strong class="product-detail__price">$${Number(product.price || 0).toFixed(2)}</strong>
         <div class="product-detail__actions">
           <a class="btn btn--primary" href="checkout.html?type=product&id=${product._id || ''}&name=${encodeURIComponent(product.name)}&price=${product.price || 0}">Buy now</a>

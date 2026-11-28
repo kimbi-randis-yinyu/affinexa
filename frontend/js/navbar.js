@@ -68,7 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
   logo?.addEventListener('error', () => {
     if (logo.dataset.fallbackTried) {
       logo.hidden = true;
-      console.error(`Unable to load AffiliPro logo from ${logo.src}`);
+      console.error(`Unable to load Affinexa logo from ${logo.src}`);
       return;
     }
     logo.dataset.fallbackTried = 'true';
@@ -139,7 +139,7 @@ function setupPwaInstallPrompt() {
   const appPrefix = window.location.pathname.includes('/frontend/') ? '/frontend' : '';
   if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
     navigator.serviceWorker.register(`${appPrefix}/service-worker.js`)
-      .catch(error => console.error('AffiliPro service worker registration failed:', error));
+      .catch(error => console.error('Affinexa service worker registration failed:', error));
   }
 
   let deferredPrompt = null;
@@ -156,7 +156,7 @@ function setupPwaInstallPrompt() {
     installBanner.setAttribute('aria-live', 'polite');
 
     const message = document.createElement('div');
-    message.innerHTML = '<strong>Install AffiliPro</strong><p>Get quick access to AffiliPro from your device.</p>';
+    message.innerHTML = '<strong>Install Affinexa</strong><p>Get quick access to Affinexa from your device.</p>';
 
     const actions = document.createElement('div');
     actions.className = 'pwa-install-prompt__actions';
@@ -173,7 +173,7 @@ function setupPwaInstallPrompt() {
         await installEvent.prompt();
         await installEvent.userChoice;
       } catch (error) {
-        console.error('AffiliPro install prompt failed:', error);
+        console.error('Affinexa install prompt failed:', error);
       } finally {
         installBanner?.remove();
         installBanner = null;

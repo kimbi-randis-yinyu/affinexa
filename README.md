@@ -1,4 +1,4 @@
-# AffiliPro — Plateforme d'Affiliation & Abonnements
+# Affinexa — Plateforme d'Affiliation & Abonnements
 
 ## Stack
 - **Frontend**: HTML5, CSS3, JavaScript
