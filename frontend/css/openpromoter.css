@@ -355,6 +355,7 @@ body { background: var(--op-bg) !important; color: var(--op-ink) !important; pad
 .op-footer { min-height: 260px; display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 40px; padding-top: 60px; padding-bottom: 60px; }
 .op-footer__brand strong { font-size: 1.1rem; }
 .op-footer__brand p { max-width: 260px; margin-top: 12px; }
+.op-footer__copyright { display: block; margin-top: 16px; color: #777c75; font-size: .75rem; }
 .op-footer > div { display: flex; flex-direction: column; gap: 9px; }
 .op-footer > div > strong { margin-bottom: 8px; font-size: .76rem; }
 .op-footer a, .op-footer p { color: #777c75; font-size: .75rem; }
