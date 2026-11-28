@@ -40,10 +40,21 @@ function isAdmin() {
 function requireAuth() {
   if (!isLoggedIn()) {
     const returnTo = `${window.location.pathname}${window.location.search}`;
-    window.location.href = `/frontend/pages/login.html?returnTo=${encodeURIComponent(returnTo)}`;
+    window.location.href = `${getAppPrefix()}/pages/login.html?returnTo=${encodeURIComponent(returnTo)}`;
     return false;
   }
   return true;
+}
+
+function getAppPrefix() {
+  return window.location.pathname.includes('/frontend/') ? '/frontend' : '';
+}
+
+function getSafeReturnTo() {
+  const returnTo = new URLSearchParams(window.location.search).get('returnTo');
+  return returnTo && returnTo.startsWith('/') && !returnTo.startsWith('//')
+    ? returnTo
+    : null;
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -63,10 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         saveToken(data.token);
         saveUser(data.user);
-        const returnTo = new URLSearchParams(window.location.search).get('returnTo');
-        window.location.href = returnTo && returnTo.startsWith('/frontend/')
-          ? returnTo
-          : '/frontend/index.html';
+        window.location.href = getSafeReturnTo() || `${getAppPrefix()}/index.html`;
       } catch (err) {
         error.hidden = false;
         error.textContent = err.message;
@@ -93,10 +101,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         saveToken(data.token);
         saveUser(data.user);
-        const returnTo = new URLSearchParams(window.location.search).get('returnTo');
-        window.location.href = returnTo && returnTo.startsWith('/frontend/')
-          ? returnTo
-          : '/frontend/pages/dashboard.html';
+        window.location.href = getSafeReturnTo() || `${getAppPrefix()}/pages/dashboard.html`;
       } catch (err) {
         error.hidden = false;
         error.textContent = err.message;
@@ -110,6 +115,6 @@ document.addEventListener('DOMContentLoaded', () => {
 /** Redirect to home if already authenticated */
 function redirectIfLoggedIn() {
   if (isLoggedIn()) {
-    window.location.href = '/frontend/index.html';
+    window.location.href = `${getAppPrefix()}/index.html`;
   }
 }

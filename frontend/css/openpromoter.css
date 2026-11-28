@@ -437,6 +437,11 @@ body:has(.page-container) {
 .payment-form .btn,
 .auth-card__social button { background: var(--op-ink); border-color: var(--op-ink); color: white; }
 .auth-card__social button { background: white; border-color: var(--op-line); color: var(--op-ink); }
+.theme-dark .auth-form input,
+.theme-dark .payment-form input { background: var(--op-soft); color: var(--op-ink); border-color: var(--op-line); }
+.theme-dark .auth-form .btn,
+.theme-dark .payment-form .btn { background: var(--op-green); border-color: var(--op-green); color: white; }
+.theme-dark .auth-card__social button { background: var(--op-soft); border-color: var(--op-line); color: var(--op-ink); }
 .auth-card__divider { color: #8c918a; }
 .auth-card__divider::before,
 .auth-card__divider::after { background: var(--op-line); }
@@ -587,6 +592,25 @@ body:has(.page-container) {
 .marketplace-meta p strong {
   color: var(--op-ink);
   font-weight: 800;
+}
+.marketplace-notice {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--op-line);
+  border-radius: 8px;
+  background: #f0f2ed;
+  color: #62685f;
+  font-size: .75rem;
+  line-height: 1.5;
+}
+.theme-dark .marketplace-notice {
+  background: #20241f;
+  color: var(--op-muted);
+}
+.marketplace-card__button.is-disabled {
+  opacity: .65;
+  cursor: not-allowed;
+  pointer-events: none;
 }
 .marketplace-meta select {
   width: auto;

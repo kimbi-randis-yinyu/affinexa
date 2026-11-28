@@ -19,23 +19,37 @@ async function loadAllSubscriptions(category = '') {
   grid.innerHTML = '<div class="spinner">Loading subscriptions...</div>';
 
   let subscriptions = [];
+  let notice = '';
   try {
     const params = category ? `?category=${encodeURIComponent(category)}` : '';
     const response = await subscriptionsAPI.getAll(params);
     subscriptions = Array.isArray(response) ? response : (response.subscriptions || []);
   } catch (error) {
-    grid.innerHTML = `
-      <div class="marketplace-empty">
-        <h2>Marketplace temporarily unavailable</h2>
-        <p>${escapeHtml(error.message || 'We could not load subscriptions right now.')}</p>
-        <button type="button" class="marketplace-card__button" id="retry-marketplace">Try again</button>
-      </div>`;
-    document.getElementById('retry-marketplace')?.addEventListener('click', () => loadAllSubscriptions(category));
-    return;
+    subscriptions = [];
+    notice = `Showing sample offers. Connect a production API to enable purchases. ${error.message || ''}`.trim();
+  }
+
+  if (!subscriptions.length) {
+    subscriptions = getPreviewSubscriptions();
+    notice = notice || 'These are sample offers. Active products will appear here when the catalog is connected.';
   }
 
   window.marketplaceSubscriptions = Array.isArray(subscriptions) ? subscriptions : [];
+  const noticeElement = document.getElementById('marketplace-notice');
+  if (noticeElement) {
+    noticeElement.textContent = notice;
+    noticeElement.hidden = !notice;
+  }
   applyMarketplaceControls();
+}
+
+function getPreviewSubscriptions() {
+  return [
+    { _id: 'preview-netflix', name: 'Netflix Standard', provider: 'Netflix', price: 14.99, category: 'streaming', features: ['HD streaming', '2 screens', 'Cancel anytime'] },
+    { _id: 'preview-chatgpt', name: 'ChatGPT Plus', provider: 'ChatGPT', price: 20, category: 'ai', features: ['Advanced AI tools', 'Priority access', 'Cancel anytime'] },
+    { _id: 'preview-canal', name: 'Canal+', provider: 'Canal+', price: 24.99, category: 'streaming', features: ['Live channels', 'On-demand content', 'Cancel anytime'] },
+    { _id: 'preview-spotify', name: 'Spotify Premium', provider: 'Spotify', price: 9.99, category: 'music', features: ['Ad-free listening', 'Offline playback', 'Cancel anytime'] },
+  ];
 }
 
 function renderSubscriptionCard(subscription) {
@@ -46,6 +60,7 @@ function renderSubscriptionCard(subscription) {
   const features = subscription.features?.length ? subscription.features : ['HD Quality', '2 Screens', 'Cancel anytime'];
   const categoryLabel = category === 'ai' ? 'AI TOOLS' : category.toUpperCase();
   const isPopular = subscription._id === 'netflix-standard';
+  const canPurchase = /^[a-f\d]{24}$/i.test(String(subscription._id || ''));
   const icon = getProviderIcon(provider);
 
   return `
@@ -71,10 +86,10 @@ function renderSubscriptionCard(subscription) {
       <ul class="marketplace-card__features">
         ${features.slice(0, 3).map(feature => `<li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg>${feature}</li>`).join('')}
       </ul>
-      <a class="marketplace-card__button" href="checkout.html?type=subscription&id=${encodeURIComponent(subscription._id || subscription.id || '')}&name=${encodeURIComponent(subscription.name)}&price=${encodeURIComponent(subscription.price)}">
+      ${canPurchase ? `<a class="marketplace-card__button" href="checkout.html?type=subscription&id=${encodeURIComponent(subscription._id)}&name=${encodeURIComponent(subscription.name)}&price=${encodeURIComponent(subscription.price)}">
         Subscribe now
         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5l5 5-5 5"/></svg>
-      </a>
+      </a>` : '<span class="marketplace-card__button is-disabled" aria-disabled="true">Preview offer</span>'}
     </article>
   `;
 }

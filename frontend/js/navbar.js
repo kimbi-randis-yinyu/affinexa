@@ -28,17 +28,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const loggedIn = isLoggedIn();
   const user = getUser();
 
-  // Determine base path (index.html is in /frontend/, pages in /frontend/pages/)
-  const isRoot = window.location.pathname.endsWith('/frontend/index.html') ||
-    window.location.pathname.endsWith('/frontend/') ||
-    window.location.pathname.endsWith('index.html') ||
-    window.location.pathname.endsWith('/');
-  const base = isRoot
-    ? (window.location.pathname.includes('/frontend/') ? 'pages/' : 'frontend/pages/')
-    : '../pages/';
-  const home = isRoot
-    ? (window.location.pathname.includes('/frontend/') ? 'index.html' : 'frontend/index.html')
-    : '../index.html';
+  const base = inAdminPage ? '../../pages/' : (inContentPage ? '../pages/' : 'pages/');
+  const home = inAdminPage ? '../../index.html' : (inContentPage ? '../index.html' : 'index.html');
 
   navbar.innerHTML = `
     <a href="${home}" class="navbar__brand" aria-label="Affinexa home">
