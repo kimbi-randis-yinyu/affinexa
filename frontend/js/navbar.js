@@ -7,14 +7,17 @@ document.addEventListener('DOMContentLoaded', () => {
   const navbar = document.getElementById('navbar');
   if (!navbar) return;
 
-  const inFrontendAdmin = window.location.pathname.includes('/frontend/pages/admin/');
-  const inFrontendPages = window.location.pathname.includes('/frontend/pages/');
-  const logoPath = inFrontendAdmin
-    ? '../../../logo/logo.jpeg'
-    : (inFrontendPages ? '../../logo/logo.jpeg' : '../logo/logo.jpeg');
-  const styleHref = inFrontendAdmin
+  const inAdminPage = window.location.pathname.includes('/pages/admin/');
+  const inContentPage = window.location.pathname.includes('/pages/');
+  const frontendAssetPath = window.location.pathname.includes('/frontend/')
+    ? '/frontend/assets/'
+    : '/assets/';
+  const logoPath = inAdminPage
+    ? '../../assets/logo.jpeg'
+    : (inContentPage ? '../assets/logo.jpeg' : 'assets/logo.jpeg');
+  const styleHref = inAdminPage
     ? '../../css/openpromoter.css'
-    : (inFrontendPages ? '../css/openpromoter.css' : 'css/openpromoter.css');
+    : (inContentPage ? '../css/openpromoter.css' : 'css/openpromoter.css');
   if (!document.querySelector('link[href$="openpromoter.css"]')) {
     const style = document.createElement('link');
     style.rel = 'stylesheet';
@@ -77,7 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
     logo.dataset.fallbackTried = 'true';
-    logo.src = '/logo/logo.jpeg';
+    logo.src = `${frontendAssetPath}logo.jpeg`;
   });
 
   // Hamburger toggle
