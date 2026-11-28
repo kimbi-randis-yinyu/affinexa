@@ -142,13 +142,52 @@ function setupPwaInstallPrompt() {
       .catch(error => console.error('Affinexa service worker registration failed:', error));
   }
 
+  const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const isAndroid = /android/i.test(navigator.userAgent);
+  const isMobile = window.matchMedia('(max-width: 760px)').matches || isIos || isAndroid;
+  const isInstalled = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   let deferredPrompt = null;
   let installBanner = null;
 
-  window.addEventListener('beforeinstallprompt', event => {
-    event.preventDefault();
-    deferredPrompt = event;
-    if (window.matchMedia('(display-mode: standalone)').matches || installBanner) return;
+  function showInstallInstructions() {
+    const dialog = document.createElement('dialog');
+    dialog.className = 'pwa-install-help';
+    dialog.setAttribute('aria-labelledby', 'pwa-install-help-title');
+
+    const content = document.createElement('div');
+    content.className = 'pwa-install-help__content';
+
+    const title = document.createElement('h2');
+    title.id = 'pwa-install-help-title';
+    title.textContent = 'Install Affinexa';
+
+    const instructions = document.createElement('p');
+    instructions.textContent = isIos
+      ? 'In Safari, tap Share, then choose Add to Home Screen.'
+      : isAndroid
+        ? 'Open your browser menu and choose Install app or Add to Home screen. If you do not see the option, open Affinexa in Chrome over HTTPS.'
+        : 'Open your browser menu and choose Install app or Add to Home screen.';
+
+    const closeButton = document.createElement('button');
+    closeButton.type = 'button';
+    closeButton.className = 'pwa-install-prompt__install';
+    closeButton.textContent = 'Got it';
+    closeButton.addEventListener('click', () => {
+      if (typeof dialog.close === 'function') dialog.close();
+      else dialog.remove();
+    });
+
+    content.append(title, instructions, closeButton);
+    dialog.appendChild(content);
+    dialog.addEventListener('close', () => dialog.remove(), { once: true });
+    document.body.appendChild(dialog);
+
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else dialog.setAttribute('open', '');
+  }
+
+  function showInstallBanner() {
+    if (!isMobile || isInstalled || installBanner || sessionStorage.getItem('affinexa-install-dismissed') === 'true') return;
 
     installBanner = document.createElement('aside');
     installBanner.className = 'pwa-install-prompt';
@@ -166,7 +205,11 @@ function setupPwaInstallPrompt() {
     installButton.type = 'button';
     installButton.textContent = 'Install';
     installButton.addEventListener('click', async () => {
-      if (!deferredPrompt) return;
+      if (!deferredPrompt) {
+        showInstallInstructions();
+        return;
+      }
+
       const installEvent = deferredPrompt;
       installButton.disabled = true;
       try {
@@ -174,6 +217,7 @@ function setupPwaInstallPrompt() {
         await installEvent.userChoice;
       } catch (error) {
         console.error('Affinexa install prompt failed:', error);
+        showInstallInstructions();
       } finally {
         installBanner?.remove();
         installBanner = null;
@@ -186,6 +230,7 @@ function setupPwaInstallPrompt() {
     dismissButton.type = 'button';
     dismissButton.textContent = 'Not now';
     dismissButton.addEventListener('click', () => {
+      sessionStorage.setItem('affinexa-install-dismissed', 'true');
       installBanner?.remove();
       installBanner = null;
       deferredPrompt = null;
@@ -194,6 +239,14 @@ function setupPwaInstallPrompt() {
     actions.append(installButton, dismissButton);
     installBanner.append(message, actions);
     document.body.appendChild(installBanner);
+  }
+
+  showInstallBanner();
+
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    deferredPrompt = event;
+    showInstallBanner();
   });
 
   window.addEventListener('appinstalled', () => {

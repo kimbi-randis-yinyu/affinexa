@@ -644,6 +644,30 @@ body:has(.page-container) {
   background: var(--op-green);
   color: #fff;
 }
+.pwa-install-help {
+  width: min(420px, calc(100vw - 32px));
+  padding: 0;
+  border: 1px solid var(--op-line);
+  border-radius: 12px;
+  background: var(--op-paper);
+  color: var(--op-ink);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, .24);
+}
+.pwa-install-help::backdrop { background: rgba(0, 0, 0, .58); }
+.pwa-install-help__content { padding: 22px; }
+.pwa-install-help h2 { margin: 0 0 8px; font-size: 1.05rem; }
+.pwa-install-help p { margin: 0 0 18px; color: var(--op-muted); font-size: .82rem; line-height: 1.55; }
+.pwa-install-help button {
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--op-green);
+  border-radius: 6px;
+  background: var(--op-green);
+  color: #fff;
+  font: inherit;
+  font-size: .78rem;
+  cursor: pointer;
+}
 .marketplace-meta select {
   width: auto;
   height: 38px;
